@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clio Styles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Clio Styles</h1>
+  <div class="subtitle">Every picture below shows the same subject and seed in a different style. Pick one and make your own.</div>
+</header>
+
+<section class="maker" aria-label="Make a picture">
+  <div class="maker-card">
+    <div id="chosenPic"></div>
+    <div>
+      <div class="chosen-line"><span id="chosenName"></span><button class="link" id="clearStyle" type="button">Remove style</button></div>
+      <label class="field-label" for="subject">Your subject</label>
+      <textarea id="subject" rows="2" placeholder="an old lighthouse keeper with his dog on a windy pier"></textarea>
+      <p class="hint">Describe who or what is in the picture. Leave out words like "photo of" or "drawing of": the style sets that.</p>
+    </div>
+    <div class="maker-side">
+      <div class="pair">
+        <label><span class="field-label">Shape</span>
+          <select id="ratio">
+            <option value="1:1">Square 1:1</option>
+            <option value="3:4">Portrait 3:4</option>
+            <option value="9:16">Tall 9:16</option>
+            <option value="4:3">Landscape 4:3</option>
+            <option value="16:9">Wide 16:9</option>
+          </select>
+        </label>
+        <label><span class="field-label">Seed</span><input id="seed" type="number" min="0" max="2147483647" step="1"></label>
+      </div>
+      <label class="check"><input id="keepSeed" type="checkbox" checked> Keep this seed, to compare styles fairly</label>
+      <simpligen-run-button id="run" preset="krea2-pack:krea2-turbo" media-type="image"></simpligen-run-button>
+      <p id="needSubject" class="hint" hidden>Type your subject to make a picture.</p>
+      <p id="outside" class="hint" hidden>Open this page as a plugin in SimpliGen to make pictures.</p>
+    </div>
+  </div>
+  <div id="notice" class="notice" role="alert" hidden></div>
+</section>
+
+<section class="results" id="results" hidden>
+  <h2>Your pictures</h2>
+  <p class="hint">This list clears when you leave the page. SimpliGen keeps your pictures in the Gallery.</p>
+  <div class="grid" id="resultGrid"></div>
+</section>
+
+<div class="controls">
+  <div class="mode-toggle sort-toggle" role="group" aria-label="Sort order">
+    <button id="sortLib" class="active" type="button" aria-pressed="true">By tradition</button>
+    <button id="sortAz" type="button" aria-pressed="false">A to Z</button>
+  </div>
+  <select id="tradFilter" class="trad-filter" aria-label="Filter by tradition"><option value="">All traditions</option></select>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="search" type="search" placeholder="Search styles" aria-label="Search styles by name" autocomplete="off">
+  </div>
+  <div class="result-count" id="resultCount" role="status"></div>
+</div>
+
+<main id="main"></main>
+
+<div class="pin-tray" id="pinTray" role="region" aria-label="Pictures to compare">
+  <span class="tray-label">Compare</span>
+  <div class="tray-slot" id="slot0"></div>
+  <div class="tray-slot" id="slot1"></div>
+  <button class="compare-btn" id="compareBtn" type="button" disabled>Compare</button>
+</div>
+
+<div class="overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Picture">
+  <button class="icon-btn lb-close" data-close="lightbox" type="button" aria-label="Close">×</button>
+  <div class="lightbox-stage">
+    <button class="icon-btn lb-nav" id="lbPrev" type="button" aria-label="Previous">‹</button>
+    <div class="lightbox-card">
+      <div class="lightbox-img-wrap"><img id="lbImg" alt=""></div>
+      <div class="lightbox-meta">
+        <div class="style-name" id="lbName"></div>
+        <div class="meta-sub" id="lbSub"></div>
+        <div class="meta-actions">
+          <button class="btn gold" id="lbPin" type="button"></button>
+          <button class="btn" id="lbCopy" type="button">Copy prompt</button>
+          <button class="btn primary" id="lbUse" type="button">Use this style</button>
+        </div>
+      </div>
+    </div>
+    <button class="icon-btn lb-nav" id="lbNext" type="button" aria-label="Next">›</button>
+  </div>
+</div>
+
+<div class="overlay" id="compare" role="dialog" aria-modal="true" aria-label="Compare two pictures">
+  <button class="icon-btn lb-close" data-close="compare" type="button" aria-label="Close">×</button>
+  <div class="compare-shell mode-split" id="compareShell">
+    <div class="compare-topbar">
+      <div class="compare-title" id="compareTitle"></div>
+      <div class="mode-toggle" role="group" aria-label="View">
+        <button id="modeSplit" class="active" type="button">Slider</button>
+        <button id="modeSide" type="button">Side by side</button>
+      </div>
+    </div>
+    <div class="compare-stage">
+      <div class="split-stage" id="splitStage">
+        <div class="split-layer bottom"><img id="splitImgB" alt=""></div>
+        <div class="split-layer top" id="splitTop"><img id="splitImgA" alt=""></div>
+        <div class="split-tag left" id="tagA"></div>
+        <div class="split-tag right" id="tagB"></div>
+        <div class="split-divider" id="splitDivider"></div>
+        <div class="split-handle" id="splitHandle">‹ ›</div>
+      </div>
+      <div class="sidebyside">
+        <div class="sbs-pane"><div class="img-wrap"><img id="sbsImgA" alt=""></div><div class="pane-label" id="sbsNameA"></div></div>
+        <div class="sbs-pane"><div class="img-wrap"><img id="sbsImgB" alt=""></div><div class="pane-label" id="sbsNameB"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  Styles written and shared by u/Dear-Spend-2865. Gallery and previews: <button class="link" id="credit" type="button">Clio Style Library by lumenastrum</button>.<br>
+  The previews were made with Krea 2 Turbo.
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

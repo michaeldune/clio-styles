@@ -1,0 +1,12 @@
+{
+  "id": "clio-styles",
+  "name": "Clio Styles",
+  "version": "1.0.0",
+  "author": "michaeldune, from Clio Style Library by lumenastrum",
+  "description": "See 414 art styles on one subject, pick one, and make your own picture in it with Krea 2 Turbo.",
+  "icon": "icon.png",
+  "toolkit": "^1.4.0",
+  "entry": "index.html",
+  "permissions": ["presets", "run", "cloud"],
+  "storePresets": ["krea2-pack:krea2-turbo"]
+}
