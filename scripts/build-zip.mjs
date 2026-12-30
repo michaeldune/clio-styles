@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 // The files the plugin ships, as zip entry names.
 export const FILES = [
   'simpligen-plugin.json', 'index.html', 'main.js', 'style.css', 'icon.png', 'LICENSE', 'LICENSE-toolkit.txt',
-  ...readdirSync(join(root, 'thumbs')).map((name) => `thumbs/${name}`),
+  ...['thumbs', 'more'].flatMap((dir) => readdirSync(join(root, dir)).map((name) => `${dir}/${name}`)),
 ];
 
 const DOS_TIME = 0;

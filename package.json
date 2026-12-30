@@ -1,8 +1,8 @@
 {
   "name": "clio-styles",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "414 art styles to browse, compare and run on your own subject, as a SimpliGen plugin.",
+  "description": "1,614 art styles to browse, compare and run on your own subject, as a SimpliGen plugin.",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {

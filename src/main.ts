@@ -2,9 +2,15 @@
 // The gallery, lightbox and split slider follow Clio Style Library's own page (lumenastrum, MIT).
 import { isInSimpliGen, simpligen } from '@simpligen/plugin-toolkit';
 import type { Job, QueueInputs } from '@simpligen/plugin-toolkit';
-import library from './library.json';
+import clio from './library.json';
+import more from './more.json';
 import { hideNotice, showError as showErrorIn } from './notice';
 import { styledPrompt } from './prompt.mjs';
+
+// Clio's own library first, then the styles added in 1.1.0. Both lists are in category order; the stable sort joins them.
+const all = [...clio.styles, ...more.styles];
+const categories = [...new Set(all.map((s) => s.tradition))];
+const library = { seed: clio.seed, styles: [...all].sort((a, b) => categories.indexOf(a.tradition) - categories.indexOf(b.tradition)) };
 
 type Style = (typeof library.styles)[number];
 interface Settings { subject: string; ratio: string; seed: number; keepSeed: boolean; style: string | null }
@@ -229,7 +235,7 @@ function drawLibrary(): void {
   $('resultCount').textContent = filtered.length === total ? `${total} styles` : `${filtered.length} of ${total} styles`;
   if (filtered.length === 0) {
     const empty = el('div', 'empty-state');
-    empty.append(el('div', 'big', 'No style matches'), el('div', '', 'Try a shorter name, or choose All traditions.'));
+    empty.append(el('div', 'big', 'No style matches'), el('div', '', 'Try a shorter name, or choose All categories.'));
     $('main').replaceChildren(empty);
     return;
   }
@@ -239,8 +245,8 @@ function drawLibrary(): void {
   $('main').replaceChildren(grid);
 }
 
-for (const name of new Set(library.styles.map((s) => s.tradition))) {
-  const option = el('option', '', name) as HTMLOptionElement;
+for (const name of categories) {
+  const option = el('option', '', `${name} (${all.filter((s) => s.tradition === name).length})`) as HTMLOptionElement;
   option.value = name;
   tradFilter.append(option);
 }
