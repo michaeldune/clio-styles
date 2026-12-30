@@ -21,6 +21,16 @@ Clio Styles uses the Store's **Krea 2 Turbo** preset. If it isn't on your PC yet
 3. Click **Run**. Keep the same seed to compare styles fairly.
 4. Point at any picture and click the pin. With two pinned, click **Compare**.
 
+### Tip: styles that copy a material
+
+Styles like Gummy Candy Material Photograph or Needle Felt can change only the clothes and leave a real person's face. To turn the whole figure into the material:
+
+- Say what it is made of: "a translucent gummy candy figure shaped like...". For Needle Felt, "a doll made to look like..." worked.
+- Keep the subject short.
+- Leave out colors, fabrics and skin, so the material can choose its own.
+
+For example, with Gummy Candy Material Photograph: "A translucent gummy candy figure shaped like an old lighthouse keeper with his dog on a windy pier."
+
 ## Permissions
 
 - **Presets and run:** install and run Krea 2 Turbo on your PC.
